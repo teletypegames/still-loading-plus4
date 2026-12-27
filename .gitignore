@@ -1,0 +1,6 @@
+.claude
+*.prg
+*.d64
+.version
+selftest*.png
+*-*.metadata.json
