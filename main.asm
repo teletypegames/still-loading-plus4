@@ -50,9 +50,9 @@ clr_state:
     bne clr_state
     jsr sfx_init
     lda #<irq_ram
-    sta $fffe
+    sta RAM_IRQ
     lda #>irq_ram
-    sta $ffff
+    sta RAM_IRQ+1
     lda #$02             ; the raster interrupt alone, compare bit 8 = 0
     sta TED_IMASK
     jsr irq_first

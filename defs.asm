@@ -20,6 +20,7 @@ CTL1_BITMAP = $3b
 CTL2_TEXT   = $08        ; $ff07: 40 columns
 CTL2_MULTI  = $18
 TED_MULTI   = $ff16      ; the bit pair 11 of a multicolor bitmap
+RAM_IRQ  = $fffe         ; 2: the CPU's interrupt vector, in the RAM
 TAPEBUF  = $0333         ; the KERNAL's tape buffer: the records on their way to the disk
 CLS_COLOR = LGREY
 DIM       = $31          ; the C64's dark grey: acmelib's DGREY is too dark for text
