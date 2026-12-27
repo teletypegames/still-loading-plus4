@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0
+## 1.0.0 — 2026-12-28
 
 First release, the Plus/4 port of Still Loading 1.2.0, on a .d64 (the game keeps SL.REC on it).
 
