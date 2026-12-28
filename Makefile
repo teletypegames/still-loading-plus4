@@ -10,10 +10,11 @@ PRGNAME  = still loading
 ASM    = acme
 EMU    = xplus4
 SRC    = main.asm
-SRCS   = $(wildcard *.asm) $(wildcard gfx/*.asm) $(wildcard gen/*.asm)
+SRCS   = $(wildcard *.asm) $(wildcard gfx/*.asm)
 TARGET ?= $(PROJECT).prg
 
 include lib/acmelib/acmelib.mk
+include lib/still-loading-core/still-loading-core.mk
 DISK   = $(PROJECT).d64
 
 METADATA = $(firstword $(wildcard we.metadata.json metadata.json) we.metadata.json)
@@ -39,7 +40,7 @@ endif
 
 build: $(DISK)
 
-$(TARGET): $(SRCS) $(ACMELIB_SRCS)
+$(TARGET): $(SRCS) $(ACMELIB_SRCS) $(STILL_LOADING_CORE_SRCS)
 	$(ASM) -f cbm -o $(TARGET) $(SRC)
 
 # the release is the disk: the game keeps SL.REC on it (cc1541 in CI, c1541 of VICE on a desktop)
