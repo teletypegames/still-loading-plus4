@@ -25,7 +25,8 @@ RASTER_LINE = TED_RASTER
 
 ; ---- tables of the garage's light ----
 !macro hub_light_tables {
-; each luminance in the dark, where all is grey
+DARK_CHROMA = $11         ; in the dark all is grey (both colour codes of a cell)
+; each luminance there
 dimmed:    !byte 0, 2, 0, 4, 2, 4, 5, 6
 }
 
@@ -64,7 +65,7 @@ dimmed:    !byte 0, 2, 0, 4, 2, 4, 5, 6
     adc #(>HUBCHR) - (>HUBLUM)
     sta ptr4+1
 }
-!if (>COLRAM) & 3 != 0 | (>SCREEN) & (>COLRAM) != >COLRAM { !error "hub_light_row takes the pages apart" }
+!if (((>COLRAM) & 3) != 0) | (((>SCREEN) & (>COLRAM)) != (>COLRAM)) { !error "hub_light_row takes the pages apart" }
 
 ; ---- A = a colour byte as drawn ----
 !macro hub_light_get {
@@ -87,7 +88,7 @@ dimmed:    !byte 0, 2, 0, 4, 2, 4, 5, 6
     lda (ptr4),y
     ldx tmp3
     bne .chroma
-    lda #$11
+    lda #DARK_CHROMA
 .chroma:
     sta (ptr2),y
     lda (ptr3),y
