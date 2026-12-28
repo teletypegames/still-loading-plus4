@@ -5,7 +5,7 @@
 
 BORDER = TED_BORDER
 SEED_TIMER  = TED_T1LO
-SEED_RASTER = TED_RASTER
+RASTER_LINE = TED_RASTER
 
 ; ---- around the KERNAL's disk calls: the ROMs in; the code and the names lie below them ----
 !macro disk_in {
