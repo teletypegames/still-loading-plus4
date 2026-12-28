@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 — 2026-12-28
+
+- The version number is the C64 version's from now on: the two are developed together. The program is the same as 1.0.1
+
 ## 1.0.1 — 2026-12-28
 
 - Haggling: the round shown is the one being played, never "round 4 of 3"
