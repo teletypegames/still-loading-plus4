@@ -271,7 +271,8 @@ pic_loaded:
 !src "lib/still-loading-core/core/pic_band.asm"
 !src "lib/still-loading-core/core/pic_vars.asm"
 band_ink: !byte 0        ; and the colour of its bit pair 11
-HUB_INK     = $32        ; the hub's
+HUB_INK     = $22        ; the hub's, and in the dark
+HUB_GREY    = $21
 !src "lib/still-loading-core/core/pic_table.asm"
 !ifndef AUTOPLAY {
 pic_inks: !byte $51, $71, $16, $71, $35, $28, $71, $46, $71   ; $ff16 of each (we.paint.json's d022)

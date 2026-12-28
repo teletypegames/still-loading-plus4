@@ -23,71 +23,95 @@ RASTER_LINE = TED_RASTER
     cli
 }
 
-; ---- tables of the flashing point's code ----
+; ---- tables of the garage's light ----
 !macro hub_light_tables {
+; each luminance in the dark, where all is grey
+dimmed:    !byte 0, 2, 0, 4, 2, 4, 5, 6
 }
 
-; ---- the garage's picture into HUB_ROWS rows from HUB_ROW on (pic_row and pic_h are set), and a copy of its colours for the flashing point ----
+; ---- the garage's picture into HUB_ROWS rows from HUB_ROW on (pic_row and pic_h are set), still black: its colours
+; go to HUBCHR and HUBLUM ----
 !macro hub_draw {
-    lda #HUB_INK
+    lda #0               ; the shared colour too, until the light comes
     sta band_ink
     lda #<hub
     ldx #>hub
     jsr pic_cells
-    jsr hub_year         ; before it shows
-    jsr pic_paint
-    ldx #0               ; the picture's luminances, for the flashing point
-.copy:
-    !for p, 0, 2 {
-    lda COLRAM + HUB_ROW * 40 + p * 200,x
-    sta HUBLUM + p * 200,x
-    }
-    inx
-    cpx #200
-    bne .copy
+    jsr hub_year
+    jsr pic_band
+    lda #>HUBCHR
+    jsr pd_colours
+    lda #>HUBLUM
+    jsr pd_colours
 }
 
-; ---- row X of the picture: ptr1 the colour bytes on the screen, ptr3 the ones as drawn ----
+; ---- row X of the picture: the cells' colours on the screen, ptr3 and ptr4 as drawn (Y kept) ----
 !macro hub_light_row {
     lda mul40lo+HUB_ROW,x
     sta ptr1
+    sta ptr2
+    sta ptr3
+    sta ptr4
+    lda mul40hi+HUB_ROW,x
+    ora #>COLRAM
+    sta ptr1+1
+    ora #>SCREEN
+    sta ptr2+1
     lda mul40hi+HUB_ROW,x
     clc
-    adc #>COLRAM
-    sta ptr1+1
-    lda mul40lo,x
-    clc
-    adc #<HUBLUM
-    sta ptr3
-    lda mul40hi,x
     adc #>HUBLUM
-    sta ptr3+1           ; the picture's luminances of the row
+    sta ptr3+1
+    adc #(>HUBCHR) - (>HUBLUM)
+    sta ptr4+1
 }
+!if (>COLRAM) & 3 != 0 | (>SCREEN) & (>COLRAM) != >COLRAM { !error "hub_light_row takes the pages apart" }
 
 ; ---- A = a colour byte as drawn ----
 !macro hub_light_get {
     lda (ptr3),y
 }
 
-; ---- A = a colour byte as drawn -> A = the same, lighter (uses tmp4) ----
-!macro hub_lighter {
-    pha                  ; both two steps up, 7 at most
+; ---- the light is on the point ui_hot: the third colour, one for the whole picture, is red for the car only ----
+!macro hub_light_ink {
+    lda #HUB_GREY
+    ldx ui_hot
+    cpx #HOT_CAR
+    bne .ink
+    lda #HUB_INK
+.ink:
+    sta band_ink
+}
+
+; ---- the cell in column Y in the light (tmp3 not 0) or in the dark (Y kept) ----
+!macro hub_light_cell {
+    lda (ptr4),y
+    ldx tmp3
+    bne .chroma
+    lda #$11
+.chroma:
+    sta (ptr2),y
+    lda (ptr3),y
+    ldx tmp3
+    bne .put
+    pha
     and #$07
-    clc
-    adc #2
-    cmp #8
-    bcc .low
-    lda #7
-.low:
+    tax
+    lda dimmed,x
     sta tmp4
     pla
-    and #$70
-    clc
-    adc #$20
-    bpl .high
-    lda #$70
-.high:
+    lsr
+    lsr
+    lsr
+    lsr
+    tax
+    lda dimmed,x
+    asl
+    asl
+    asl
+    asl
     ora tmp4
+.put:
+    sta (ptr1),y
 }
 
 ; ---- the end of text_mode: wait until the whole screen shows text ----
