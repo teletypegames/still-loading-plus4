@@ -23,96 +23,86 @@ RASTER_LINE = TED_RASTER
     cli
 }
 
-; ---- tables of the garage's light ----
-!macro hub_light_tables {
-DARK_CHROMA = $11         ; in the dark all is grey (both colour codes of a cell)
-; each luminance there
-dimmed:    !byte 0, 2, 0, 4, 2, 4, 5, 6
+; ---- the garage: its colour codes and tables; the frame's bit pair is %11, one colour for the whole picture ----
+HUB_YELLOW  = 7
+HUB_BLUE    = 6
+HUB_OFF     = 1
+HUB_DAY     = 2
+HUB_DAY_OFF = 1
+OFF_LUMINANCE = 4        ; of what is out
+!macro hub_tables {
+pulse:     !byte $47, $57, $67, $77, $71, $77, $67, $57
 }
 
-; ---- the garage's picture into HUB_ROWS rows from HUB_ROW on (pic_row and pic_h are set), still black: its colours
-; go to HUBCHR and HUBLUM ----
+; ---- the garage's picture into HUB_ROWS rows from HUB_ROW on (pic_row and pic_h are set) ----
 !macro hub_draw {
-    lda #0               ; the shared colour too, until the light comes
-    sta band_ink
     lda #<hub
     ldx #>hub
     jsr pic_cells
-    jsr hub_year
-    jsr pic_band
-    lda #>HUBCHR
-    jsr pd_colours
-    lda #>HUBLUM
-    jsr pd_colours
+    jsr hub_year         ; before it shows
+    jsr pic_paint
 }
 
-; ---- row X of the picture: the cells' colours on the screen, ptr3 and ptr4 as drawn (Y kept) ----
-!macro hub_light_row {
+; ---- row X of the picture: ptr1 the colour codes, ptr4 the luminances (Y kept) ----
+!macro hub_row {
     lda mul40lo+HUB_ROW,x
     sta ptr1
-    sta ptr2
-    sta ptr3
     sta ptr4
     lda mul40hi+HUB_ROW,x
     ora #>COLRAM
-    sta ptr1+1
-    ora #>SCREEN
-    sta ptr2+1
-    lda mul40hi+HUB_ROW,x
-    clc
-    adc #>HUBLUM
-    sta ptr3+1
-    adc #(>HUBCHR) - (>HUBLUM)
     sta ptr4+1
+    ora #>SCREEN
+    sta ptr1+1
 }
-!if (((>COLRAM) & 3) != 0) | (((>SCREEN) & (>COLRAM)) != (>COLRAM)) { !error "hub_light_row takes the pages apart" }
+!if (((>COLRAM) & 3) != 0) | (((>SCREEN) & (>COLRAM)) != (>COLRAM)) { !error "hub_row takes the pages apart" }
 
-; ---- A = a colour byte as drawn ----
-!macro hub_light_get {
+; ---- A = the bitmap's byte at (ptr3),y, the saved one at (ptr2),y ----
+!macro hub_peek {
     lda (ptr3),y
 }
-
-; ---- the light is on the point ui_hot: the third colour, one for the whole picture, is red for the car only ----
-!macro hub_light_ink {
-    lda #HUB_GREY
-    ldx ui_hot
-    cpx #HOT_CAR
-    bne .ink
-    lda #HUB_INK
-.ink:
-    sta band_ink
+!macro hub_peek_saved {
+    lda (ptr2),y
 }
 
-; ---- the cell in column Y in the light (tmp3 not 0) or in the dark (Y kept) ----
-!macro hub_light_cell {
-    lda (ptr4),y
-    ldx tmp3
-    bne .chroma
-    lda #DARK_CHROMA
-.chroma:
-    sta (ptr2),y
-    lda (ptr3),y
-    ldx tmp3
-    bne .put
-    pha
-    and #$07
-    tax
-    lda dimmed,x
-    sta tmp4
-    pla
-    lsr
-    lsr
-    lsr
-    lsr
-    tax
-    lda dimmed,x
-    asl
-    asl
-    asl
-    asl
-    ora tmp4
-.put:
+; ---- the cell in column Y: the colour code tmp3 becomes another, tmp4 = the two exclusive-ored; a code's
+; luminance is in the other half of its byte ----
+!macro hub_recolour {
+    lda (ptr1),y
+    eor tmp3
+    and #$0f
+    bne .high
+    lda tmp4
+    and #$0f
+    eor (ptr1),y
     sta (ptr1),y
+    lda (ptr4),y
+    and #$0f
+    ora #OFF_LUMINANCE * 16
+    sta (ptr4),y
+.high:
+    lda (ptr1),y
+    eor tmp3
+    and #$f0
+    bne .done
+    lda tmp4
+    and #$f0
+    eor (ptr1),y
+    sta (ptr1),y
+    lda (ptr4),y
+    and #$f0
+    ora #OFF_LUMINANCE
+    sta (ptr4),y
+.done:
+}
+
+; ---- the frame's colour is the band's: nothing to do in a cell ----
+!macro hub_frame_ink {
+}
+
+; ---- the frame's colour becomes A ----
+!macro hub_pulse_frame {
+    sta band_ink
+    rts
 }
 
 ; ---- the end of text_mode: wait until the whole screen shows text ----
