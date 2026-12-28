@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 — 2026-12-28
+
+- Haggling: the round shown is the one being played, never "round 4 of 3"
+- BidBox: the bidders' names have a hyphen, the machine's character set has no underscore
+
 ## 1.0.0 — 2026-12-28
 
 First release, the Plus/4 port of Still Loading 1.2.0, on a .d64 (the game keeps SL.REC on it).
