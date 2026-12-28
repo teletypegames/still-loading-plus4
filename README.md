@@ -33,6 +33,12 @@ good buy, fair or too dear against your estimate. Each year has five small goals
 a bench job, a flea market stand, an expo, a deal with a collector): the first time, each one is
 worth a point of reputation.
 
+The game asks for the language first: English or Hungarian (`magyar`), a file each on the disk.
+
+`[menu]` in the garage (or `T`, or holding FIRE there) goes back to the main menu. The year stays open: go on with
+it, save it to the disk (`SL.SAV`, one year, a new save takes the old one's place) and load it another day. The disk
+has to be writable for it.
+
 When two things fall on the same day, you choose. The family remembers. The score at New
 Year's Eve is your cash, the collection's value and the grails; the records are kept on the
 disk (`SL.REC`).

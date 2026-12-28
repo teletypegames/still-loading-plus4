@@ -7,6 +7,22 @@ BORDER = TED_BORDER
 SEED_TIMER  = TED_T1LO
 SEED_RASTER = TED_RASTER
 
+; ---- around the KERNAL's disk calls: the ROMs in; the code and the names lie below them ----
+!macro disk_in {
+    jsr disk_begin
+}
+!macro disk_out {
+    jsr disk_end
+}
+; ---- A = the RAM's byte at (ptr1),y for the disk ----
+!macro disk_peek {
+    sei
+    sta RAM_IN
+    lda (ptr1),y
+    sta ROM_IN
+    cli
+}
+
 ; ---- tables of the flashing point's code ----
 !macro hub_light_tables {
 }

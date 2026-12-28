@@ -22,13 +22,14 @@ start:
     txs
     lda #0               ; the KERNAL prints nothing over the game
     jsr SETMSG
+    jsr copy_charset
     sta RAM_IN           ; from here on the RAM is under the ROMs
     lda #BLACK
     sta TED_BORDER
     sta TED_BG
     lda #$08             ; the screen's tables at $0800
     sta TED_VIDB
-    lda #CHARS_ROM
+    lda #>CHARSET
     sta TED_CHRB
     lda #$ff             ; no hardware cursor
     sta TED_CURH
@@ -94,6 +95,27 @@ main_loop:
     jmp main_loop
 ml_update:
     jmp (updvec)
+
+; ---- the ROM's characters into the RAM, the Hungarian letters over graphics characters the game
+; does not use; the ROMs are in, so this lies below $8000 ----
+copy_charset:
+    ldx #0
+cc_loop:
+    !for page, 0, 3 {
+    lda CHARS_ROM + page * $100,x
+    sta CHARSET + page * $100,x
+    }
+    inx
+    bne cc_loop
+    ldx #accents_end - accents - 1
+cc_accents:
+    lda accents,x
+    sta CHARSET + FIRST_ACCENT * 8,x
+    dex
+    bpl cc_accents
+    rts
+!src "gfx/accents.asm"
+accents_end:
 
 wait_frame:
     lda frame
@@ -233,6 +255,8 @@ irq_text:
 !src "lib/acmelib/core/plus4/input.asm"
 !ifndef AUTOPLAY {
 !src "disk.asm"
+!src "lib/still-loading-core/core/disk.asm"
+!if * > ROMS { !error "the disk code must lie below the ROMs" }
 }
 !src "sound.asm"
 !src "lib/still-loading-core/core/text.asm"
@@ -250,6 +274,7 @@ irq_text:
 !src "lib/still-loading-core/core/screens.asm"
 !src "lib/still-loading-core/core/shop.asm"
 !src "lib/still-loading-core/core/title.asm"
+!src "lib/still-loading-core/core/language.asm"
 !src "lib/still-loading-core/core/story.asm"
 !src "music.asm"
 !src "lib/still-loading-core/core/texts.asm"
@@ -271,6 +296,8 @@ irq_text:
 !src "gfx/pic_market.asm"
 }
 program_end:
-!if program_end > PROG_END {
-    !error "the program runs into the year's state"
+!ifndef AUTOPLAY {
+!if program_end > LOADBUF { !error "the program runs into the place of a loaded year" }
+} else {
+!if program_end > CHARSET { !error "the program runs into the characters" }
 }

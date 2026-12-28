@@ -4,8 +4,9 @@
 ; -----------------------------------------------------------
 
 ; ---- memory: the RAM under the ROMs is in ($ff3f), the KERNAL only for the disk (disk.asm) ----
-;   $0800 the colours, $0c00 the screen, $1001-$d7ff the program,
-;   $d800 the year's state, $e000 the bitmap (its rows 0-22: the I/O is at $fd00)
+;   $0800 the colours, $0c00 the screen, $1001-$a6ff the program, $a700 a saved year on its way in,
+;   $ac00 a language's texts, $d400 the characters, $d800 the year's state,
+;   $e000 the bitmap (its rows 0-22: the I/O is at $fd00)
 COLRAM   = $0800         ; attributes: luminance << 4 | colour; a bitmap's luminances
 SCREEN   = $0c00         ; screen codes; a bitmap's colour codes
 COLOFF   = $fc           ; (>COLRAM) - (>SCREEN)
@@ -13,17 +14,19 @@ COLOFF   = $fc           ; (>COLRAM) - (>SCREEN)
 BITMAP   = $e000
 HUBLUM   = $f680         ; 600: the hub picture's luminances (its rows 0-14), for the flashing point: in the
                          ; bitmap's rows 18-19, which show no picture on the hub
-PROG_END = $d800
-CHR_TEXT   = $04         ; $ff12: characters from the ROM; bits 0-1 are voice 1's pitch
+LOADBUF  = $a700         ; $500: a saved year on its way in, until it is known to be whole
+TEXTS    = $ac00         ; the language file's place (english/, magyar/)
+TEXTS_SIZE = $2800
+CHARSET  = $d400         ; 128 characters: the ROM's, with the Hungarian letters
+CHR_TEXT   = $00         ; $ff12: characters from the RAM; bits 0-1 are voice 1's pitch
 CHR_BITMAP = $38         ; $ff12: the bitmap at $e000, from the RAM
-CHARS_ROM  = $d0         ; $ff13: the ROM's character set
+CHARS_ROM  = $d000       ; the ROM's character set
 CTL1_TEXT   = $1b        ; $ff06: 25 rows, the screen on
 CTL1_BITMAP = $3b
 CTL2_TEXT   = $08        ; $ff07: 40 columns
 CTL2_MULTI  = $18
 TED_MULTI   = $ff16      ; the bit pair 11 of a multicolor bitmap
 RAM_IRQ  = $fffe         ; 2: the CPU's interrupt vector, in the RAM
-TAPEBUF  = $0333         ; the KERNAL's tape buffer: the records on their way to the disk
 CLS_COLOR = LGREY
 DIM       = $31          ; the C64's dark grey: acmelib's DGREY is too dark for text
 RAS_TOP  = 240           ; raster line of the top interrupt (below the text rows, lines 4-203)
