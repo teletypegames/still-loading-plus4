@@ -12,7 +12,7 @@ SCREEN   = $0c00         ; screen codes; a bitmap's colour codes
 COLOFF   = $fc           ; (>COLRAM) - (>SCREEN)
 !if COLOFF != (((>COLRAM) - (>SCREEN)) & $ff) { !error "COLOFF does not match the screen and colour RAM" }
 BITMAP   = $e000
-HUBSAVE  = $f680         ; 288: what the frame in the garage covers: in the bitmap's rows 18-19, which show no picture
+HUBSAVE  = $f680         ; 336: what the frame in the garage covers: in the bitmap's rows 18-19, which show no picture
                          ; on the hub
 LOADBUF  = $a600         ; a saved year on its way in, until it is known to be whole; a picture from the disk
 LOADBUF_SIZE = $600
