@@ -33,7 +33,9 @@ SEED_RASTER = TED_RASTER
     sta band_ink
     lda #<hub
     ldx #>hub
-    jsr pic_draw
+    jsr pic_cells
+    jsr hub_year         ; before it shows
+    jsr pic_paint
     ldx #0               ; the picture's luminances, for the flashing point
 .copy:
     !for p, 0, 2 {
@@ -43,10 +45,6 @@ SEED_RASTER = TED_RASTER
     inx
     cpx #200
     bne .copy
-}
-
-; ---- the bars and the panel are drawn: the picture may show ----
-!macro hub_shown {
 }
 
 ; ---- row X of the picture: ptr1 the colour bytes on the screen, ptr3 the ones as drawn ----

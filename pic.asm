@@ -63,6 +63,11 @@ rg_rep:
 ; ---- draw the packed picture at A/X (lo/hi): its top pic_h rows to the screen rows from pic_row
 ; on; the bitmap of the row above and of the row below is cleared ----
 pic_draw:
+    jsr pic_cells
+    jmp pic_paint
+
+; ---- its first half: the bitmap, its cells black ----
+pic_cells:
     sta pd_src
     stx pd_src+1
     lda pd_src           ; the dictionary at src+1, the stream after it
@@ -114,25 +119,7 @@ pd_noabove:
     tax
     jsr clear_bmrow
 pd_nobelow:
-    ; -- the band's cells black while it is drawn --
-    lda pic_row
-    sta tmp4
-pd_black:
-    ldx tmp4
-    jsr row_ptr
-    ldy #39
-    lda #0
-pd_bcol:
-    sta (scrlo),y
-    sta (collo),y
-    dey
-    bpl pd_bcol
-    inc tmp4
-    lda tmp4
-    sec
-    sbc pic_row
-    cmp pic_h
-    bcc pd_black
+    jsr pic_black
     ; -- pass 1: the cells' bitmap bytes --
     lda pic_row
     jsr bm_row_ptr
@@ -179,7 +166,10 @@ pd_cells_done:
     sec
     sbc pic_h
     jsr times40
-    jsr rl_skip
+    jmp rl_skip
+
+; ---- its second half: the band shows, the colours come ----
+pic_paint:
     jsr pic_band         ; the bitmap shows, still black
     ; -- pass 2 and 3: the colour codes to the screen, the luminances to the colour RAM --
     lda #>SCREEN
@@ -251,15 +241,6 @@ band_set:
     cli
     rts
 
-; ---- the band of the picture being drawn ----
-pic_band:
-    lda pic_row
-    clc
-    adc pic_h
-    tax
-    lda pic_row
-    jmp band_set
-
 !ifndef AUTOPLAY {
 ; ---- a picture in a band: X its number, Y its first screen row ----
 pic_at:
@@ -287,6 +268,7 @@ pic_loaded:
     jmp pic_draw
 }
 
+!src "lib/still-loading-core/core/pic_band.asm"
 !src "lib/still-loading-core/core/pic_vars.asm"
 band_ink: !byte 0        ; and the colour of its bit pair 11
 HUB_INK     = $32        ; the hub's
