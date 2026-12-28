@@ -11,8 +11,8 @@ SCREEN   = $0c00         ; screen codes; a bitmap's colour codes
 COLOFF   = $fc           ; (>COLRAM) - (>SCREEN)
 !if COLOFF != (((>COLRAM) - (>SCREEN)) & $ff) { !error "COLOFF does not match the screen and colour RAM" }
 BITMAP   = $e000
-HUBLUM   = $f400         ; 600: the hub picture's luminances (rows 0-14), for the flashing point: in the
-                         ; bitmap's rows 16-17, which show no picture on the hub
+HUBLUM   = $f680         ; 600: the hub picture's luminances (its rows 0-14), for the flashing point: in the
+                         ; bitmap's rows 18-19, which show no picture on the hub
 PROG_END = $d800
 CHR_TEXT   = $04         ; $ff12: characters from the ROM; bits 0-1 are voice 1's pitch
 CHR_BITMAP = $38         ; $ff12: the bitmap at $e000, from the RAM

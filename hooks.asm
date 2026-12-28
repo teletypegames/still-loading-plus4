@@ -6,14 +6,12 @@
 BORDER = TED_BORDER
 SEED_TIMER  = TED_T1LO
 SEED_RASTER = TED_RASTER
-PHONE_PIC_ROW  = 14      ; row 23's bitmap runs under the I/O area
-PHONE_MENU_ROW = 11
 
 ; ---- tables of the flashing point's code ----
 !macro hub_light_tables {
 }
 
-; ---- the garage's picture into rows 0 .. HUB_ROWS-1 (pic_row and pic_h are set), and a copy of its colours for the flashing point ----
+; ---- the garage's picture into HUB_ROWS rows from HUB_ROW on (pic_row and pic_h are set), and a copy of its colours for the flashing point ----
 !macro hub_draw {
     lda #HUB_INK
     sta band_ink
@@ -23,7 +21,7 @@ PHONE_MENU_ROW = 11
     ldx #0               ; the picture's luminances, for the flashing point
 .copy:
     !for p, 0, 2 {
-    lda COLRAM + p * 200,x
+    lda COLRAM + HUB_ROW * 40 + p * 200,x
     sta HUBLUM + p * 200,x
     }
     inx
@@ -31,25 +29,25 @@ PHONE_MENU_ROW = 11
     bne .copy
 }
 
-; ---- the status bar is drawn, A = 0: the picture may show ----
+; ---- the bars and the panel are drawn: the picture may show ----
 !macro hub_shown {
 }
 
 ; ---- row X of the picture: ptr1 the colour bytes on the screen, ptr3 the ones as drawn ----
 !macro hub_light_row {
-    lda mul40lo,x
+    lda mul40lo+HUB_ROW,x
     sta ptr1
+    lda mul40hi+HUB_ROW,x
+    clc
+    adc #>COLRAM
+    sta ptr1+1
+    lda mul40lo,x
     clc
     adc #<HUBLUM
     sta ptr3
     lda mul40hi,x
-    pha
     adc #>HUBLUM
     sta ptr3+1           ; the picture's luminances of the row
-    pla
-    clc
-    adc #>COLRAM
-    sta ptr1+1
 }
 
 ; ---- A = a colour byte as drawn ----
