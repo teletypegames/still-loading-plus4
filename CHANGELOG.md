@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.8.0 — 2026-12-28
+
+The pictures in the colours of the Plus/4.
+
+- The garage has a brick wall, a concrete floor and light and shade on the car
+- The flea market and the house stand under an evening sky that runs from violet to pink
+- Wallpaper, wood grain, bricks and grass in the photos of the family album
+- Light and shade on the grails of the showcase, a grained table under them
+
 ## 1.7.0 — 2026-12-28
 
 Four pictures drawn anew, with more detail and shading.

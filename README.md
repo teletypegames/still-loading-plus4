@@ -53,8 +53,8 @@ disk (`SL.REC`).
 
 - **Memory:** the program, the state and the pictures live in the RAM under the ROMs (`$1001`-`$dfff`), the bitmap
   at `$e000`. The ROMs come in only for the disk (`disk.asm`, below `$8000`).
-- **Pictures:** the same ten drawings in the TED's multicolor bitmap. A cell has two colours of its own and two
-  shared ones; the second shared one ($FF16) changes with the picture, in the raster interrupt.
+- **Pictures:** the drawings of the C64 version in the TED's multicolor bitmap, coloured and textured for its
+  121 colours. A cell has two colours of its own and two shared ones; the second shared one ($FF16) changes with the picture, in the raster interrupt.
 - **Text:** the lower and upper case set of the ROM, with the Hungarian letters of `gfx/accents.asm`.
 - **Sound:** the same songs on the TED's two voices; an effect or the drum takes the second one.
 - **Rules:** unchanged. The self-test ends in the same state as on the C64, down to the random generator.
