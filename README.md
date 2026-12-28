@@ -1,14 +1,14 @@
 # Still Loading (Plus/4)
 
 A retro-business sim for the Commodore Plus/4: buy, restore, trade and show old computers to fund the hobby,
-chase a dream collection through 2027 - and don't miss your kid's school play. The port of the
+chase a dream collection through 1987, 1994, 2027 or 2038 - and don't miss your kid's school play. The port of the
 [C64 original](https://git.teletypegames.org/games/still-loading): same rules, same year, same screens.
 
 Built and published by WarpEngine: every push to the default branch builds it, a version tag releases it.
 
 ## How to play
 
-You collect old computers in 2027 and run a small retro business to pay for it. There are no
+You collect old computers and run a small retro business to pay for it. There are no
 turns and no clock: the calendar jumps from one event to the next (a flea market, an auction
 closing, a birthday). In the garage you choose what to look at with the joystick (port 2), the
 cursor keys or `WASD`, and FIRE / RETURN / space opens it; `[next]` at the bottom
@@ -33,14 +33,19 @@ good buy, fair or too dear against your estimate. Each year has five small goals
 a bench job, a flea market stand, an expo, a deal with a collector): the first time, each one is
 worth a point of reputation.
 
-The game asks for the language first: English or Hungarian (`magyar`), a file each on the disk.
+The game asks for the language first: English or Hungarian (`magyar`). A new year asks which one: 1987, 1994, 2027 or
+2038, each with its own machines, prices, news and grails. Each language and year is a file on the disk, loaded when it
+is chosen.
+
+A grail you once owned stays in the showcase of the main menu, with its picture and its story: sixteen in all, eight in
+each year's pool.
 
 `[menu]` in the garage (or `T`, or holding FIRE there) goes back to the main menu. The year stays open: go on with
 it, save it to the disk (`SL.SAV`, one year, a new save takes the old one's place) and load it another day. The disk
 has to be writable for it.
 
-When two things fall on the same day, you choose. The family remembers. The score at New
-Year's Eve is your cash, the collection's value and the grails; the records are kept on the
+When two things fall on the same day, you choose. The family remembers. New Year's Eve opens the
+family album, then counts: the score is your cash, the collection's value and the grails; the records are kept on the
 disk (`SL.REC`).
 
 ## What changed for the Plus/4

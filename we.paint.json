@@ -190,6 +190,48 @@
         "d023": 0,
         "d025": 0,
         "d026": 0
+      },
+      "photo_curious": {
+        "background": 0,
+        "d022": 49,
+        "d023": 0,
+        "d025": 0,
+        "d026": 0
+      },
+      "photo_helps": {
+        "background": 0,
+        "d022": 70,
+        "d023": 0,
+        "d025": 0,
+        "d026": 0
+      },
+      "photo_runs": {
+        "background": 0,
+        "d022": 56,
+        "d023": 0,
+        "d025": 0,
+        "d026": 0
+      },
+      "photo_friends": {
+        "background": 0,
+        "d022": 70,
+        "d023": 0,
+        "d025": 0,
+        "d026": 0
+      },
+      "photo_smiling": {
+        "background": 0,
+        "d022": 81,
+        "d023": 0,
+        "d025": 0,
+        "d026": 0
+      },
+      "photo_waiting": {
+        "background": 0,
+        "d022": 49,
+        "d023": 0,
+        "d025": 0,
+        "d026": 0
       }
     }
   },
@@ -276,6 +318,30 @@
     "assets_src/hub.aseprite": {
       "wrapper": "acme",
       "path": "gfx/hub.asm"
+    },
+    "assets_src/photo_curious.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/photo_curious.asm"
+    },
+    "assets_src/photo_friends.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/photo_friends.asm"
+    },
+    "assets_src/photo_helps.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/photo_helps.asm"
+    },
+    "assets_src/photo_runs.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/photo_runs.asm"
+    },
+    "assets_src/photo_smiling.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/photo_smiling.asm"
+    },
+    "assets_src/photo_waiting.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/photo_waiting.asm"
     },
     "assets_src/pic_auction.aseprite": {
       "wrapper": "acme",
