@@ -107,12 +107,12 @@ cc_loop:
     }
     inx
     bne cc_loop
-    ldx #accents_end - accents - 1
+    ldx #accents_end - accents
 cc_accents:
-    lda accents,x
-    sta CHARSET + FIRST_ACCENT * 8,x
+    lda accents - 1,x
+    sta CHARSET + FIRST_ACCENT * 8 - 1,x
     dex
-    bpl cc_accents
+    bne cc_accents
     rts
 !src "gfx/accents.asm"
 accents_end:
