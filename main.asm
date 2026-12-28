@@ -275,6 +275,7 @@ irq_text:
 !src "lib/still-loading-core/core/shop.asm"
 !src "lib/still-loading-core/core/title.asm"
 !src "lib/still-loading-core/core/language.asm"
+!src "lib/still-loading-core/core/showcase.asm"
 !src "lib/still-loading-core/core/story.asm"
 !src "music.asm"
 !src "lib/still-loading-core/core/texts.asm"

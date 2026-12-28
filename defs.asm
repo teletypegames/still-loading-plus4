@@ -14,7 +14,8 @@ COLOFF   = $fc           ; (>COLRAM) - (>SCREEN)
 BITMAP   = $e000
 HUBLUM   = $f680         ; 600: the hub picture's luminances (its rows 0-14), for the flashing point: in the
                          ; bitmap's rows 18-19, which show no picture on the hub
-LOADBUF  = $a700         ; $500: a saved year on its way in, until it is known to be whole
+LOADBUF  = $a700         ; a saved year on its way in, until it is known to be whole; a picture from the disk
+LOADBUF_SIZE = $500
 TEXTS    = $ac00         ; the language file's place (english/, magyar/)
 TEXTS_SIZE = $2800
 CHARSET  = $d400         ; 128 characters: the ROM's, with the Hungarian letters

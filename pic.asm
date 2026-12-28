@@ -274,6 +274,17 @@ pic_at:
     tax
     pla
     jmp pic_draw
+
+; ---- the picture loaded to LOADBUF: its rows, its band_ink, the picture; Y the first screen row ----
+pic_loaded:
+    sty pic_row
+    lda LOADBUF
+    sta pic_h
+    lda LOADBUF + 1
+    sta band_ink
+    lda #<(LOADBUF + 2)
+    ldx #>(LOADBUF + 2)
+    jmp pic_draw
 }
 
 !src "lib/still-loading-core/core/pic_vars.asm"
