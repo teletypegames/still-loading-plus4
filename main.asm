@@ -271,5 +271,5 @@ irq_text:
 }
 program_end:
 !if program_end > PROG_END {
-    !error "the program runs into the hub's luminances"
+    !error "the program runs into the year's state"
 }

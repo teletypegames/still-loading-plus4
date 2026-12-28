@@ -52,6 +52,11 @@ PHONE_MENU_ROW = 11
     sta ptr1+1
 }
 
+; ---- A = a colour byte as drawn ----
+!macro hub_light_get {
+    lda (ptr3),y
+}
+
 ; ---- A = a colour byte as drawn -> A = the same, lighter (uses tmp4) ----
 !macro hub_lighter {
     pha                  ; both two steps up, 7 at most

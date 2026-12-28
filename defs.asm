@@ -4,15 +4,16 @@
 ; -----------------------------------------------------------
 
 ; ---- memory: the RAM under the ROMs is in ($ff3f), the KERNAL only for the disk (disk.asm) ----
-;   $0800 the colours, $0c00 the screen, $1001-$d57f the program, $d580 the hub picture's
-;   luminances, $d800 the year's state, $e000 the bitmap (its rows 0-22: the I/O is at $fd00)
+;   $0800 the colours, $0c00 the screen, $1001-$d7ff the program,
+;   $d800 the year's state, $e000 the bitmap (its rows 0-22: the I/O is at $fd00)
 COLRAM   = $0800         ; attributes: luminance << 4 | colour; a bitmap's luminances
 SCREEN   = $0c00         ; screen codes; a bitmap's colour codes
 COLOFF   = $fc           ; (>COLRAM) - (>SCREEN)
 !if COLOFF != (((>COLRAM) - (>SCREEN)) & $ff) { !error "COLOFF does not match the screen and colour RAM" }
 BITMAP   = $e000
-HUBLUM   = $d580         ; 600: the hub picture's luminances (rows 0-14), for the flashing point
-PROG_END = HUBLUM
+HUBLUM   = $f400         ; 600: the hub picture's luminances (rows 0-14), for the flashing point: in the
+                         ; bitmap's rows 16-17, which show no picture on the hub
+PROG_END = $d800
 CHR_TEXT   = $04         ; $ff12: characters from the ROM; bits 0-1 are voice 1's pitch
 CHR_BITMAP = $38         ; $ff12: the bitmap at $e000, from the RAM
 CHARS_ROM  = $d0         ; $ff13: the ROM's character set

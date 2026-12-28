@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 — 2026-12-28
+
+New pictures: all ten drawings are redone.
+
+- The garage: a real car with round wheels, the wall phone, a shelf of machines, a workbench with a lamp, boxes and the cat
+- The title, the family, the office, BidBox, the workbench, the news, the expo, the flea market and the phone
+- The flashing points follow the new garage
+
 ## 1.2.1 — 2026-12-28
 
 - The version number is the C64 version's from now on: the two are developed together. The program is the same as 1.0.1
