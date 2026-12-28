@@ -4,7 +4,7 @@
 ; -----------------------------------------------------------
 
 ; ---- memory: the RAM under the ROMs is in ($ff3f), the KERNAL only for the disk (disk.asm) ----
-;   $0800 the colours, $0c00 the screen, $1001-$a6ff the program, $a700 a saved year on its way in,
+;   $0800 the colours, $0c00 the screen, $1001-$a5ff the program, $a600 a saved year on its way in,
 ;   $ac00 a language's texts, $d400 the characters, $d800 the year's state,
 ;   $e000 the bitmap (its rows 0-22: the I/O is at $fd00)
 COLRAM   = $0800         ; attributes: luminance << 4 | colour; a bitmap's luminances
@@ -14,8 +14,8 @@ COLOFF   = $fc           ; (>COLRAM) - (>SCREEN)
 BITMAP   = $e000
 HUBLUM   = $f680         ; 600: the hub picture's luminances (its rows 0-14), for the flashing point: in the
                          ; bitmap's rows 18-19, which show no picture on the hub
-LOADBUF  = $a700         ; a saved year on its way in, until it is known to be whole; a picture from the disk
-LOADBUF_SIZE = $500
+LOADBUF  = $a600         ; a saved year on its way in, until it is known to be whole; a picture from the disk
+LOADBUF_SIZE = $600
 TEXTS    = $ac00         ; the language file's place (english/, magyar/)
 TEXTS_SIZE = $2800
 CHARSET  = $d400         ; 128 characters: the ROM's, with the Hungarian letters

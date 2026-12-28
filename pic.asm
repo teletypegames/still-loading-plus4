@@ -275,15 +275,15 @@ pic_at:
     pla
     jmp pic_draw
 
-; ---- the picture loaded to LOADBUF: its rows, its band_ink, the picture; Y the first screen row ----
+; ---- the picture loaded to LOADBUF (PF_*); Y the first screen row ----
 pic_loaded:
     sty pic_row
-    lda LOADBUF
+    lda PF_ROWS
     sta pic_h
-    lda LOADBUF + 1
+    lda PF_INK
     sta band_ink
-    lda #<(LOADBUF + 2)
-    ldx #>(LOADBUF + 2)
+    lda PF_PICTURE
+    ldx PF_PICTURE + 1
     jmp pic_draw
 }
 
