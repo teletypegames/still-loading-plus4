@@ -8,7 +8,7 @@
 
 * = LOADBUF
     !byte 11             ; its rows
-    !byte $38            ; $ff16, the bit pair 11 (we.paint.json's d022)
+    !byte $67            ; $ff16, the bit pair 11 (we.paint.json's d022)
     !word picture
 picture:
 !src "gfx/photo_runs.asm"

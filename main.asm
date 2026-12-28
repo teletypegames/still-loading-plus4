@@ -296,7 +296,6 @@ year_tables:            ; no language file is loaded for the self-test
 !src "gfx/pic_work.asm"
 !src "gfx/pic_bench.asm"
 !src "gfx/pic_news.asm"
-!src "gfx/pic_expo.asm"
 !src "gfx/pic_phone.asm"
 !src "gfx/pic_auction.asm"
 !src "gfx/pic_market.asm"

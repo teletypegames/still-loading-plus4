@@ -273,5 +273,5 @@ pic_loaded:
 band_ink: !byte 0        ; and the colour of its bit pair 11
 !src "lib/still-loading-core/core/pic_table.asm"
 !ifndef AUTOPLAY {
-pic_inks: !byte $51, $71, $16, $71, $35, $28, $71, $46, $71   ; $ff16 of each (we.paint.json's d022)
+pic_inks: !byte $67, $71, $16, $71, $35, $28, $48, $71   ; $ff16 of each (we.paint.json's d022)
 }
