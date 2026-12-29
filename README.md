@@ -20,6 +20,11 @@ cursor keys or `WASD`, and FIRE / RETURN / space opens it; `[next]` at the botto
 - **Phone**: collectors call with trades; call around about an item.
 - **Poster**: book a booth at the retro expo and put six items on the table.
 - **Calendar, shelf**: what comes, what you have, the year's five grails.
+- **Photo**: the days with Alex and Lili, and how they feel about you.
+- **Slate**: what you did, day by day.
+
+Each of these opens in a window over the garage. Only a place you go to takes the whole screen: a flea market, an
+expo, a day at home or at work.
 
 Take a machine off the shelf and carry it: with it in your hand the PC sells it, the bench fixes it,
 the phone asks around for a buyer, the car puts it on your stand and the poster on the expo's table.

@@ -4,8 +4,8 @@
 ; -----------------------------------------------------------
 
 ; ---- memory: the RAM under the ROMs is in ($ff3f), the KERNAL only for the disk (disk.asm) ----
-;   $0800 the colours, $0c00 the screen, $1001-$a5ff the program, $a600 a saved year on its way in,
-;   $ac00 a language's texts, $d400 the characters, $d800 the year's state,
+;   $0800 the colours, $0c00 the screen, $1001-$a4ff the program, $a500 a saved year on its way in,
+;   $ab00 a language's texts, $d400 the characters, $d800 the year's state,
 ;   $e000 the bitmap (its rows 0-22: the I/O is at $fd00)
 COLRAM   = $0800         ; attributes: luminance << 4 | colour; a bitmap's luminances
 SCREEN   = $0c00         ; screen codes; a bitmap's colour codes
@@ -14,10 +14,12 @@ COLOFF   = $fc           ; (>COLRAM) - (>SCREEN)
 BITMAP   = $e000
 HUBSAVE  = $f680         ; 336: what the frame in the garage covers: in the bitmap's rows 18-19, which show no picture
                          ; on the hub
-LOADBUF  = $a600         ; a saved year on its way in, until it is known to be whole; a picture from the disk
+LOADBUF  = $a500         ; a saved year on its way in, until it is known to be whole; a picture from the disk
 LOADBUF_SIZE = $600
-TEXTS    = $ac00         ; the language file's place (english/, magyar/)
-TEXTS_SIZE = $2800
+HUBKEEP  = $f7d0         ; 1200: the colours of the garage's picture, in the same rows
+CATSAVE  = $fc80         ; 48: the cat without its tail
+TEXTS    = $ab00         ; the language file's place (english/, magyar/)
+TEXTS_SIZE = $2900
 CHARSET  = $d400         ; 128 characters: the ROM's, with the Hungarian letters
 CHR_TEXT   = $00         ; $ff12: characters from the RAM; bits 0-1 are voice 1's pitch
 CHR_BITMAP = $38         ; $ff12: the bitmap at $e000, from the RAM

@@ -268,7 +268,11 @@ irq_text:
 !ifndef AUTOPLAY {
 !src "keys.asm"
 !src "lib/still-loading-core/core/ui.asm"
+!src "lib/still-loading-core/core/window.asm"
 !src "lib/still-loading-core/core/hub.asm"
+!src "lib/still-loading-core/core/life.asm"
+!src "lib/still-loading-core/core/family.asm"
+!src "lib/still-loading-core/core/diary.asm"
 !src "lib/still-loading-core/core/info.asm"
 !src "lib/still-loading-core/core/help.asm"
 !src "lib/still-loading-core/core/screens.asm"
@@ -291,13 +295,10 @@ year_tables:            ; no language file is loaded for the self-test
 !src "gfx/hub.asm"
 !src "gfx/year_digits.asm"
 !ifndef AUTOPLAY {
+!src "gfx/cat.asm"
 !src "gfx/pic_title.asm"
 !src "gfx/pic_family.asm"
 !src "gfx/pic_work.asm"
-!src "gfx/pic_bench.asm"
-!src "gfx/pic_news.asm"
-!src "gfx/pic_phone.asm"
-!src "gfx/pic_auction.asm"
 !src "gfx/pic_market.asm"
 }
 program_end:
