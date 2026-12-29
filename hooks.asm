@@ -23,7 +23,7 @@ RASTER_LINE = TED_RASTER
     cli
 }
 
-; ---- the garage: its colour codes and tables; the frame's bit pair is %11, one colour for the whole picture ----
+; ---- the garage: its colour codes and tables ----
 HUB_YELLOW  = 7
 HUB_BLUE    = 6
 HUB_OFF     = 1
@@ -93,16 +93,6 @@ pulse:     !byte $47, $57, $67, $77, $71, $77, $67, $57
     ora #OFF_LUMINANCE
     sta (ptr4),y
 .done:
-}
-
-; ---- the frame's colour is the band's: nothing to do in a cell ----
-!macro hub_frame_ink {
-}
-
-; ---- the frame's colour becomes A ----
-!macro hub_pulse_frame {
-    sta band_ink
-    rts
 }
 
 ; ---- the end of text_mode: wait until the whole screen shows text ----

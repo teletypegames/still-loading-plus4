@@ -12,7 +12,7 @@ SCREEN   = $0c00         ; screen codes; a bitmap's colour codes
 COLOFF   = $fc           ; (>COLRAM) - (>SCREEN)
 !if COLOFF != (((>COLRAM) - (>SCREEN)) & $ff) { !error "COLOFF does not match the screen and colour RAM" }
 BITMAP   = $e000
-HUBSAVE  = $f680         ; 336: what the frame in the garage covers: in the bitmap's rows 18-19, which show no picture
+POINTSAVE = $f680        ; 72: what the hand in the garage covers: in the bitmap's rows 18-19, which show no picture
                          ; on the hub
 LOADBUF  = $a500         ; a saved year on its way in, until it is known to be whole; a picture from the disk
 LOADBUF_SIZE = $600
@@ -32,7 +32,8 @@ TED_MULTI   = $ff16      ; the bit pair 11 of a multicolor bitmap
 RAM_IRQ  = $fffe         ; 2: the CPU's interrupt vector, in the RAM
 CLS_COLOR = LGREY
 DIM       = $31          ; the C64's dark grey: acmelib's DGREY is too dark for text
-RAS_TOP  = 240           ; raster line of the top interrupt (below the text rows, lines 4-203)
+RAS_TOP  = 208           ; raster line of the top interrupt: right below the text rows (lines 4-203) and a band's end (206
+                         ; at most), so that the hand in the garage is drawn before the picture's first line
 STATE     = $d800        ; the state of a year
 
 ; ---- the machine's own zero page ----

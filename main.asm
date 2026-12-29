@@ -263,6 +263,7 @@ irq_text:
 !src "pic.asm"
 !ifndef AUTOPLAY {
 !src "keys.asm"
+!src "pointer.asm"
 !src "lib/still-loading-core/core/screens.asm"
 !src "lib/still-loading-core/core/wall.asm"
 !src "music.asm"
@@ -277,6 +278,7 @@ year_tables:            ; no language file is loaded for the self-test
 !src "gfx/year_digits.asm"
 !ifndef AUTOPLAY {
 !src "gfx/cat.asm"
+!src "gfx/pointer.asm"
 !src "gfx/pic_title.asm"
 !src "gfx/pic_family.asm"
 !src "gfx/pic_work.asm"

@@ -204,6 +204,13 @@
         "d023": 0,
         "d025": 0,
         "d026": 0
+      },
+      "pointer": {
+        "background": 0,
+        "d022": 2,
+        "d023": 0,
+        "d025": 0,
+        "d026": 0
       }
     }
   },
@@ -339,6 +346,11 @@
     "assets_src/pic_work.aseprite": {
       "wrapper": "acme",
       "path": "gfx/pic_work.asm"
+    },
+    "assets_src/pointer.aseprite": {
+      "wrapper": "acme",
+      "count": 9,
+      "path": "gfx/pointer.asm"
     },
     "assets_src/year_digits.aseprite": {
       "path": "gfx/year_digits.asm",

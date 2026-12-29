@@ -32,7 +32,7 @@ At a stall, left / right sets your offer and FIRE says it.
 
 The top bar shows where you are, your cash (it flashes when it changes) and the date; the bottom bar
 the space on your shelves, your reputation and your grails. Under the garage a panel tells what is known
-about the spot you stand on, the one in the pulsing frame. Not sure what to do? Where there is something to
+about the spot you stand on, the one the hand points at. Not sure what to do? Where there is something to
 do, something is on: the PC's screen, the lamp on the workbench, the car's headlight, the sun of the poster,
 the red days of the calendar. Grandpa Karl calls with a word of advice the first time it fits. A stall's ask
 and a BidBox listing are marked a good buy, fair or too dear against your estimate. Each year has five small
@@ -76,7 +76,7 @@ Or open the folder in the dev container (`.devcontainer/`): it has the same tool
 
 - The rules, texts, screens and songs are the common code of the two versions: [still-loading-core](https://git.teletypegames.org/games/still-loading-core)
   in `lib/still-loading-core/`, a git subtree, never edited here. This repo holds the machine: `main.asm` (start, raster
-  interrupt), `defs.asm` (memory), `hooks.asm` (what the common code asks of the machine), `keys.asm`, `disk.asm`,
+  interrupt), `defs.asm` (memory), `hooks.asm` (what the common code asks of the machine), `keys.asm`, `pointer.asm` (the hand in the garage, drawn into the picture), `disk.asm`,
   `texts/` (a file for each language and year), `pictures/` (the grails, the album and the expo's day), `sound.asm`, `music.asm`, `pic.asm`.
 - `gfx/` is generated from `assets_src/` by WarpEngine Paint (`warpengine-paint export`, checked with
   `warpengine-paint check`).
