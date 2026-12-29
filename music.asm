@@ -17,6 +17,6 @@ ins_dec:  !byte 3, 12, 6 ; frames a step down
 ins_vdep: !byte 0, 1, 0
 ins_vdel: !byte 0, 12, 0
 
-!src "lib/still-loading-core/core/songs.asm"
+!src "lib/still-loading-core/core/base/songs.asm"
 
 !source "lib/acmelib/core/plus4/tracker_vars.asm"

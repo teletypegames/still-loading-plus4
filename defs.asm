@@ -41,6 +41,6 @@ joy     = $da            ; acmelib's input: the stick, its new bits
 joy_new = $db
 irqvec  = $dc            ; 2: the next raster interrupt's handler
 
-!src "lib/still-loading-core/core/defs.asm"
+!src "lib/still-loading-core/core/base/defs.asm"
 frame_count = frame      ; acmelib's name for it
 !if STATE_END > BITMAP { !error "the year's state runs into the bitmap" }

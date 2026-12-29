@@ -67,7 +67,7 @@ disk (`SL.REC`).
 ## Build
 
 ```sh
-make build     # acme -f cbm -o still-loading-plus4.prg main.asm, then the .d64 around it
+make build     # ACME makes still-loading-plus4.prg from main.asm, then the .d64 around it
 make run       # in VICE (xplus4)
 make selftest  # the careful bot plays four years: PASS when every state equals the rule book's (selftest.png)
 ```
