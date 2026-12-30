@@ -7,8 +7,8 @@
 !src "defs.asm"
 
 * = LOADBUF
-    !byte 9              ; its rows
-    !byte $41            ; $ff16, the bit pair 11 (we.paint.json's d022)
+    !byte 11             ; its rows
+    !byte $51            ; $ff16, the bit pair 11 (we.paint.json's d022)
     !word picture
 !src "lib/still-loading-core/core/gen/grail07.asm"
 picture:
